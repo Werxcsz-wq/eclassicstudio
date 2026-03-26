@@ -1,0 +1,1285 @@
+<!DOCTYPE html><html lang="en"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eClassic Studio | Luxury Photography · Abuja, Nigeria</title>
+  <meta name="description" content="eClassic Studio — Abuja's premier luxury photography studio. Portrait, fashion, editorial &amp; wedding photography. Book your session today.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet">
+  <style>
+    /* =============================================
+       ROOT VARIABLES & RESET
+    ============================================= */
+    :root {
+      --bg:        #0D0D0D;
+      --bg-alt:    #0a0a0a;
+      --bg-dark:   #080808;
+      --card:      #141414;
+      --card-alt:  #1c1c1c;
+      --teal:      #00C9B1;
+      --teal-lite: #00e8d0;
+      --teal-dark: #009e8d;
+      --border:    rgba(0,201,177,0.12);
+      --border-h:  rgba(0,201,177,0.38);
+      --white:     #FFFFFF;
+      --dim:       rgba(255,255,255,0.55);
+      --muted:     rgba(255,255,255,0.32);
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; font-size:16px; }
+    body {
+      background:var(--bg);
+      color:var(--white);
+      font-family:'DM Sans',sans-serif;
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+    img { display:block; max-width:100%; }
+    a   { text-decoration:none; color:inherit; }
+    ::-webkit-scrollbar       { width:4px; }
+    ::-webkit-scrollbar-track { background:var(--bg); }
+    ::-webkit-scrollbar-thumb { background:var(--teal-dark); border-radius:4px; }
+
+    /* =============================================
+       SCROLL REVEAL
+    ============================================= */
+    .reveal {
+      opacity:0;
+      transform:translateY(36px);
+      transition:opacity .75s cubic-bezier(.25,.46,.45,.94),
+                  transform .75s cubic-bezier(.25,.46,.45,.94);
+    }
+    .reveal-l {
+      opacity:0;
+      transform:translateX(-50px);
+      transition:opacity .8s cubic-bezier(.25,.46,.45,.94),
+                  transform .8s cubic-bezier(.25,.46,.45,.94);
+    }
+    .reveal-r {
+      opacity:0;
+      transform:translateX(50px);
+      transition:opacity .8s cubic-bezier(.25,.46,.45,.94),
+                  transform .8s cubic-bezier(.25,.46,.45,.94);
+    }
+    .reveal.vis,.reveal-l.vis,.reveal-r.vis { opacity:1; transform:translate(0); }
+    .d1{transition-delay:.1s} .d2{transition-delay:.2s}
+    .d3{transition-delay:.3s} .d4{transition-delay:.4s}
+
+    /* =============================================
+       EYEBROW / HEADING UTILITY
+    ============================================= */
+    .eyebrow {
+      display:flex; align-items:center; gap:.7rem;
+      font-size:.68rem; letter-spacing:.32em;
+      text-transform:uppercase; color:var(--teal);
+      font-weight:500; margin-bottom:.9rem;
+    }
+    .eyebrow::before { content:''; width:28px; height:1px; background:var(--teal); flex-shrink:0; }
+    .eyebrow.center  { justify-content:center; }
+    .eyebrow.center::before  { display:none; }
+    .eyebrow.center::after   { content:''; width:28px; height:1px; background:var(--teal); flex-shrink:0; }
+
+    .section-title {
+      font-family:'Syncopate',sans-serif;
+      font-size:clamp(1.75rem,3.5vw,2.8rem);
+      font-weight:700; text-transform:uppercase; line-height:1.1;
+    }
+
+    /* =============================================
+       NAVIGATION
+    ============================================= */
+    #nav {
+      position:fixed; top:0; left:0; right:0; z-index:1000;
+      padding:1.2rem 5%;
+      display:flex; align-items:center; justify-content:space-between;
+      background:rgba(13,13,13,.92);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(0,201,177,.1);
+      transition:padding .3s, box-shadow .3s;
+    }
+    #nav.scrolled { padding:.8rem 5%; box-shadow:0 4px 40px rgba(0,0,0,.6); }
+
+    .logo {
+      font-family:'Syncopate',sans-serif;
+      font-size:1.05rem; font-weight:700;
+      letter-spacing:.04em; color:var(--white);
+    }
+    .logo em { color:var(--teal); font-style:normal; }
+
+    .nav-list {
+      display:flex; align-items:center; gap:2.4rem; list-style:none;
+    }
+    .nav-list a {
+      color:rgba(255,255,255,.65); font-size:.78rem; font-weight:500;
+      letter-spacing:.1em; text-transform:uppercase;
+      transition:color .25s; position:relative;
+    }
+    .nav-list a::after {
+      content:''; position:absolute; bottom:-3px; left:0; right:100%;
+      height:1px; background:var(--teal); transition:right .3s;
+    }
+    .nav-list a:hover { color:var(--teal); }
+    .nav-list a:hover::after { right:0; }
+    .nav-cta {
+      background:var(--teal) !important; color:var(--bg) !important;
+      padding:.55rem 1.4rem !important; border-radius:2px;
+      font-weight:700 !important;
+    }
+    .nav-cta::after { display:none !important; }
+    .nav-cta:hover { background:var(--teal-lite) !important; transform:translateY(-1px); }
+
+    .hamburger {
+      display:none; flex-direction:column; gap:5px;
+      cursor:pointer; padding:4px; background:none; border:none;
+    }
+    .hamburger span {
+      display:block; width:22px; height:2px;
+      background:var(--white); border-radius:2px; transition:all .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform:rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity:0; }
+    .hamburger.open span:nth-child(3) { transform:rotate(-45deg) translate(5px,-5px); }
+
+    @media(max-width:768px){
+      .hamburger { display:flex; }
+      .nav-list {
+        position:fixed; top:60px; left:0; right:0; z-index:999;
+        flex-direction:column; align-items:stretch; gap:0;
+        background:rgba(10,10,10,.98); backdrop-filter:blur(20px);
+        padding:1rem 5% 2rem;
+        border-bottom:1px solid var(--border);
+        transform:translateY(-110%); opacity:0;
+        pointer-events:none;
+        transition:transform .35s cubic-bezier(.34,1.56,.64,1), opacity .3s;
+      }
+      .nav-list.open { transform:translateY(0); opacity:1; pointer-events:all; }
+      .nav-list li { padding:.85rem 0; border-bottom:1px solid rgba(255,255,255,.05); }
+      .nav-list li:last-child { border:none; padding-top:1.2rem; }
+      .nav-list a { font-size:.95rem; }
+    }
+
+    /* =============================================
+       HERO
+    ============================================= */
+    #hero {
+      min-height:100vh;
+      display:flex; align-items:center; justify-content:center;
+      position:relative; overflow:hidden;
+      padding:7rem 5% 5rem;
+      background:var(--bg);
+    }
+    .hero-aura {
+      position:absolute; inset:0; pointer-events:none;
+      background:
+        radial-gradient(ellipse 65% 55% at 12% 58%, rgba(0,201,177,.08) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 88% 22%, rgba(0,201,177,.05) 0%, transparent 60%);
+    }
+    .hero-grid-bg {
+      position:absolute; inset:0; pointer-events:none;
+      background-image:
+        linear-gradient(rgba(0,201,177,.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,201,177,.028) 1px, transparent 1px);
+      background-size:68px 68px;
+      mask-image:radial-gradient(ellipse 80% 70% at center, black 20%, transparent 75%);
+      -webkit-mask-image:radial-gradient(ellipse 80% 70% at center, black 20%, transparent 75%);
+    }
+    .hero-accent {
+      position:absolute; width:1px;
+      background:linear-gradient(to bottom, transparent, var(--teal), transparent);
+      opacity:.25; pointer-events:none;
+    }
+    .hero-accent.left  { left:5%; top:20%; height:45%; }
+    .hero-accent.right { right:5%; top:25%; height:40%; }
+
+    .hero-inner { position:relative; z-index:2; text-align:center; max-width:1100px; }
+
+    .hero-tag {
+      display:inline-flex; align-items:center; gap:.65rem;
+      font-size:.65rem; letter-spacing:.36em; text-transform:uppercase;
+      color:var(--teal); font-weight:500; margin-bottom:2.2rem;
+      opacity:0; animation:fadeUp .8s .2s forwards;
+    }
+    .hero-tag::before,.hero-tag::after { content:''; width:22px; height:1px; background:var(--teal); }
+
+    .hero-h1 {
+      font-family:'Syncopate',sans-serif;
+      font-size:clamp(3.2rem,11vw,9.5rem);
+      font-weight:700; text-transform:uppercase;
+      line-height:.92; letter-spacing:-.025em;
+      margin-bottom:1.6rem;
+      opacity:0; animation:fadeUp .9s .5s forwards;
+    }
+    .hero-h1 .l1 { display:block; color:var(--white); }
+    .hero-h1 .l2 { display:block; color:var(--teal); }
+
+    .hero-sub {
+      font-size:clamp(.82rem,1.8vw,1.05rem);
+      color:var(--dim); letter-spacing:.22em;
+      text-transform:uppercase; font-weight:300;
+      margin-bottom:3.2rem;
+      opacity:0; animation:fadeUp .9s .8s forwards;
+    }
+    .hero-btns {
+      display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;
+      opacity:0; animation:fadeUp .9s 1.1s forwards;
+    }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+
+    .btn-primary {
+      display:inline-flex; align-items:center; gap:.55rem;
+      background:var(--teal); color:var(--bg);
+      padding:.9rem 2.1rem; border-radius:2px; border:none; cursor:pointer;
+      font-family:'DM Sans',sans-serif; font-size:.8rem;
+      font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+      transition:background .25s, transform .2s, box-shadow .25s;
+    }
+    .btn-primary:hover { background:var(--teal-lite); transform:translateY(-3px); box-shadow:0 12px 32px rgba(0,201,177,.45); }
+
+    .btn-ghost {
+      display:inline-flex; align-items:center; gap:.55rem;
+      background:transparent; color:var(--white);
+      padding:.9rem 2.1rem; border-radius:2px;
+      border:1px solid rgba(255,255,255,.25); cursor:pointer;
+      font-family:'DM Sans',sans-serif; font-size:.8rem;
+      font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+      transition:border-color .25s, color .25s, transform .2s;
+    }
+    .btn-ghost:hover { border-color:var(--teal); color:var(--teal); transform:translateY(-3px); }
+
+    .scroll-cue {
+      position:absolute; bottom:2.2rem; left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:.4rem; opacity:0;
+      animation:fadein 1s 2.5s forwards;
+    }
+    @keyframes fadein{ to{opacity:.4} }
+    .scroll-cue span { font-size:.6rem; letter-spacing:.28em; text-transform:uppercase; color:var(--teal); }
+    .scroll-line { width:1px; height:34px; background:linear-gradient(to bottom,var(--teal),transparent); animation:sline 1.9s ease-in-out infinite; }
+    @keyframes sline { 0%,100%{transform:scaleY(1);opacity:.35} 50%{transform:scaleY(1.35);opacity:1} }
+
+    /* =============================================
+       MARQUEE TICKER
+    ============================================= */
+    .ticker {
+      overflow:hidden; padding:1rem 0;
+      background:var(--bg);
+      border-top:1px solid rgba(0,201,177,.18);
+      border-bottom:1px solid rgba(0,201,177,.18);
+    }
+    .ticker-track {
+      display:flex; width:max-content;
+      animation:tickerRun 32s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state:paused; cursor:default; }
+    .ticker-item {
+      display:flex; align-items:center; gap:2.5rem; padding:0 2.5rem;
+      white-space:nowrap;
+      font-family:'Syncopate',sans-serif;
+      font-size:.66rem; font-weight:700;
+      letter-spacing:.24em; text-transform:uppercase; color:var(--teal);
+    }
+    .ticker-sep { width:5px; height:5px; background:var(--teal); border-radius:50%; flex-shrink:0; }
+    @keyframes tickerRun { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* =============================================
+       SERVICES
+    ============================================= */
+    #services { background:var(--bg-alt); padding:7rem 5%; }
+    .sec-head  { text-align:center; margin-bottom:4rem; }
+    .services-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:1.5rem; max-width:1200px; margin:0 auto;
+    }
+    .svc-card {
+      background:var(--card); border:1px solid var(--border);
+      border-radius:4px; padding:2.75rem 2.25rem;
+      position:relative; overflow:hidden;
+      transition:transform .35s, border-color .35s, box-shadow .35s;
+    }
+    .svc-card::before {
+      content:''; position:absolute; top:0; left:0;
+      width:100%; height:2px;
+      background:linear-gradient(90deg,transparent,var(--teal),transparent);
+      transform:scaleX(0); transition:transform .4s;
+    }
+    .svc-card:hover::before  { transform:scaleX(1); }
+    .svc-card:hover {
+      transform:translateY(-6px);
+      border-color:var(--border-h);
+      box-shadow:0 20px 60px rgba(0,0,0,.6), 0 0 40px rgba(0,201,177,.04);
+    }
+    .svc-icon { width:52px; height:52px; color:var(--teal); margin-bottom:1.75rem; }
+    .svc-card h3 {
+      font-family:'Syncopate',sans-serif; font-size:.88rem; font-weight:700;
+      text-transform:uppercase; letter-spacing:.08em; margin-bottom:1rem;
+    }
+    .svc-card p { color:var(--dim); font-size:.87rem; line-height:1.8; margin-bottom:2rem; }
+    .btn-svc {
+      display:inline-flex; align-items:center; gap:.5rem;
+      background:transparent; color:var(--teal);
+      border:1px solid rgba(0,201,177,.4);
+      padding:.62rem 1.35rem; border-radius:2px;
+      font-family:'DM Sans',sans-serif; font-size:.76rem;
+      font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+      transition:all .25s;
+    }
+    .btn-svc:hover { background:var(--teal); color:var(--bg); border-color:var(--teal); }
+
+    /* =============================================
+       GALLERY / PORTFOLIO
+    ============================================= */
+    #portfolio { background:var(--bg); padding:7rem 5%; }
+    .port-head {
+      display:flex; justify-content:space-between; align-items:flex-end;
+      margin-bottom:2.75rem; gap:1.5rem; flex-wrap:wrap;
+    }
+    .gallery-grid {
+      display:grid; grid-template-columns:repeat(4,1fr);
+      gap:.7rem; max-width:1200px; margin:0 auto;
+    }
+    .g-item { position:relative; overflow:hidden; cursor:pointer; background:var(--card-alt); height:275px; }
+    .g-item:nth-child(1) { grid-column:span 2; }
+    .g-item:nth-child(6) { grid-column:span 2; }
+    .g-item:nth-child(7) { grid-column:span 2; }
+    .g-item:nth-child(8) { grid-column:span 2; }
+    .g-item img { width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.25,.46,.45,.94), filter .4s; }
+    .g-item:hover img { transform:scale(1.09); filter:brightness(.75); }
+    .g-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,.72) 0%,transparent 55%);
+      opacity:0; transition:opacity .35s;
+      display:flex; align-items:flex-end; padding:1.2rem;
+    }
+    .g-item:hover .g-overlay { opacity:1; }
+    .g-view {
+      width:40px; height:40px; border-radius:50%;
+      border:1px solid rgba(255,255,255,.5);
+      display:flex; align-items:center; justify-content:center;
+      transition:border-color .2s, background .2s;
+    }
+    .g-item:hover .g-view { border-color:var(--teal); background:rgba(0,201,177,.15); }
+
+    @media(max-width:768px){
+      .gallery-grid { grid-template-columns:repeat(2,1fr); }
+      .g-item { height:200px; }
+      .g-item:nth-child(1),.g-item:nth-child(6),.g-item:nth-child(7),.g-item:nth-child(8) { grid-column:span 2; }
+    }
+    @media(max-width:480px){
+      .gallery-grid { grid-template-columns:1fr; }
+      .g-item { height:240px; grid-column:span 1 !important; }
+    }
+
+    /* =============================================
+       LIGHTBOX
+    ============================================= */
+    .lightbox {
+      position:fixed; inset:0; z-index:9000;
+      background:rgba(0,0,0,.97);
+      display:flex; align-items:center; justify-content:center;
+      opacity:0; pointer-events:none; transition:opacity .3s;
+    }
+    .lightbox.active { opacity:1; pointer-events:all; }
+    #lbImg {
+      max-width:88vw; max-height:87vh; object-fit:contain;
+      border-radius:2px; box-shadow:0 0 80px rgba(0,0,0,.9);
+      transition:opacity .2s;
+    }
+    .lb-close {
+      position:absolute; top:1.5rem; right:1.5rem;
+      width:42px; height:42px; border-radius:50%; cursor:pointer;
+      background:rgba(0,201,177,.12); border:1px solid rgba(0,201,177,.3);
+      color:var(--white); display:flex; align-items:center; justify-content:center;
+      transition:background .2s;
+    }
+    .lb-close:hover { background:rgba(0,201,177,.35); }
+    .lb-arrow {
+      position:absolute; top:50%; transform:translateY(-50%);
+      width:46px; height:46px; border-radius:2px; cursor:pointer;
+      background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+      color:var(--white); display:flex; align-items:center; justify-content:center;
+      transition:background .2s, border-color .2s;
+    }
+    .lb-arrow:hover { background:rgba(0,201,177,.22); border-color:var(--teal); }
+    .lb-prev { left:1.5rem; }
+    .lb-next { right:1.5rem; }
+
+    /* =============================================
+       ABOUT
+    ============================================= */
+    #about { background:var(--bg-dark); padding:7rem 5%; }
+    .about-grid {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:5.5rem; align-items:center;
+      max-width:1200px; margin:0 auto;
+    }
+    .about-img-wrap { position:relative; }
+    .about-img-wrap::before {
+      content:''; position:absolute;
+      top:-12px; left:-12px; right:12px; bottom:12px;
+      border:1px solid rgba(0,201,177,.22); border-radius:2px; pointer-events:none;
+    }
+    .about-img-wrap img { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:2px; }
+    .about-badge {
+      position:absolute; bottom:-1.4rem; right:-1.4rem;
+      background:var(--teal); color:var(--bg);
+      padding:1.4rem 1.65rem; text-align:center; min-width:110px;
+    }
+    .about-badge strong {
+      display:block; font-family:'Syncopate',sans-serif;
+      font-size:2.2rem; font-weight:700; line-height:1;
+    }
+    .about-badge span { font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; }
+
+    .about-text { padding-left:.5rem; }
+    .about-statement {
+      font-family:'Syncopate',sans-serif;
+      font-size:clamp(1.15rem,2.2vw,1.7rem); font-weight:700;
+      text-transform:uppercase; line-height:1.25; margin-bottom:1.75rem;
+    }
+    .about-statement .hl { color:var(--teal); }
+    .about-body { color:var(--dim); line-height:1.85; font-size:.9rem; margin-bottom:1.2rem; }
+    .about-stats {
+      display:flex; gap:2.5rem; margin-top:2.5rem;
+      padding-top:2rem; border-top:1px solid rgba(255,255,255,.08);
+      flex-wrap:wrap;
+    }
+    .stat strong { display:block; font-family:'Syncopate',sans-serif; font-size:1.75rem; color:var(--teal); line-height:1; margin-bottom:.35rem; }
+    .stat span   { font-size:.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:.12em; }
+
+    @media(max-width:900px){
+      .about-grid { grid-template-columns:1fr; gap:4rem; }
+      .about-text { padding-left:0; }
+      .about-badge { right:0; bottom:-.8rem; }
+    }
+
+    /* =============================================
+       WHY US
+    ============================================= */
+    #why-us { background:var(--bg); padding:7rem 5%; }
+    .why-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:1.5rem; max-width:1200px; margin:0 auto;
+    }
+    .why-card {
+      background:var(--card); border:1px solid var(--border);
+      border-radius:4px; padding:2.5rem 2rem; text-align:center;
+      position:relative; overflow:hidden;
+      transition:transform .35s, border-color .35s, box-shadow .35s;
+    }
+    .why-card::after {
+      content:''; position:absolute; bottom:0; left:0; right:0;
+      height:2px; background:var(--teal); transform:scaleX(0); transition:transform .4s;
+    }
+    .why-card:hover::after  { transform:scaleX(1); }
+    .why-card:hover {
+      transform:translateY(-5px);
+      border-color:var(--border-h);
+      box-shadow:0 15px 50px rgba(0,0,0,.55);
+    }
+    .why-icon {
+      width:66px; height:66px; margin:0 auto 1.5rem;
+      background:rgba(0,201,177,.08); border:1px solid rgba(0,201,177,.2); border-radius:50%;
+      display:flex; align-items:center; justify-content:center; color:var(--teal);
+      transition:background .3s;
+    }
+    .why-card:hover .why-icon { background:rgba(0,201,177,.16); }
+    .why-card h3 {
+      font-family:'Syncopate',sans-serif; font-size:.78rem; font-weight:700;
+      text-transform:uppercase; letter-spacing:.08em; margin-bottom:.85rem;
+    }
+    .why-card p { color:var(--dim); font-size:.86rem; line-height:1.75; }
+
+    /* =============================================
+       BOOK
+    ============================================= */
+    #book {
+      background:var(--bg-dark); padding:7rem 5%; text-align:center;
+      position:relative; overflow:hidden;
+    }
+    #book::before {
+      content:''; position:absolute; top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      width:600px; height:400px;
+      background:radial-gradient(ellipse,rgba(0,201,177,.07) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    .book-desc {
+      color:var(--dim); max-width:500px;
+      margin:.9rem auto 3.5rem;
+      font-size:.92rem; line-height:1.75;
+    }
+    .book-cards {
+      display:flex; gap:1.5rem; justify-content:center;
+      flex-wrap:wrap; max-width:900px; margin:0 auto;
+    }
+    .book-card {
+      flex:1; min-width:210px; max-width:260px;
+      background:var(--card); border:1px solid var(--border);
+      border-radius:6px; padding:2rem 1.5rem; text-align:center;
+      transition:all .3s;
+    }
+    .book-card:hover {
+      background:var(--teal); color:var(--bg);
+      border-color:var(--teal);
+      transform:translateY(-5px);
+      box-shadow:0 15px 40px rgba(0,201,177,.35);
+    }
+    .book-card-icon { width:50px; height:50px; margin:0 auto 1.2rem; color:var(--teal); transition:color .3s; }
+    .book-card:hover .book-card-icon { color:var(--bg); }
+    .book-card h3 {
+      font-family:'Syncopate',sans-serif; font-size:.8rem; font-weight:700;
+      text-transform:uppercase; letter-spacing:.08em; margin-bottom:.4rem;
+    }
+    .book-card p { font-size:.78rem; opacity:.55; margin-bottom:1.4rem; }
+    .book-inner-btn {
+      display:inline-flex; align-items:center; gap:.45rem;
+      background:rgba(0,201,177,.1); border:1px solid rgba(0,201,177,.3);
+      color:var(--teal); padding:.5rem 1.1rem; border-radius:2px;
+      font-size:.73rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+      transition:all .25s;
+    }
+    .book-card:hover .book-inner-btn { background:rgba(0,0,0,.14); color:var(--bg); border-color:rgba(0,0,0,.2); }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background:#050505;
+      padding:4.5rem 5% 2rem;
+      border-top:1px solid rgba(0,201,177,.1);
+    }
+    .footer-inner {
+      display:grid; grid-template-columns:2fr 1fr 1fr;
+      gap:4rem; max-width:1200px; margin:0 auto 3rem;
+    }
+    .footer-logo { display:inline-block; margin-bottom:1.2rem; }
+    .footer-desc { color:rgba(255,255,255,.38); font-size:.86rem; line-height:1.8; max-width:300px; }
+    .footer-col-title {
+      font-family:'Syncopate',sans-serif; font-size:.63rem; font-weight:700;
+      letter-spacing:.24em; text-transform:uppercase; color:var(--teal); margin-bottom:1.4rem;
+    }
+    .footer-links { list-style:none; }
+    .footer-links li+li { margin-top:.7rem; }
+    .footer-links a { color:rgba(255,255,255,.42); font-size:.86rem; transition:color .25s; }
+    .footer-links a:hover { color:var(--teal); }
+    .footer-bottom {
+      border-top:1px solid rgba(255,255,255,.06); padding-top:1.6rem;
+      display:flex; justify-content:space-between; align-items:center;
+      flex-wrap:wrap; gap:.75rem; max-width:1200px; margin:0 auto;
+    }
+    .footer-copy { font-size:.76rem; color:rgba(255,255,255,.22); }
+    .footer-copy em { color:var(--teal); font-style:normal; }
+
+    @media(max-width:768px){
+      .footer-inner { grid-template-columns:1fr; gap:2.5rem; }
+    }
+
+    /* =============================================
+       FLOATING WHATSAPP
+    ============================================= */
+    .float-wa {
+      position:fixed; bottom:2rem; left:2rem; z-index:900;
+      width:54px; height:54px; background:#25D366; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 4px 20px rgba(37,211,102,.45);
+      transition:transform .25s, box-shadow .25s;
+      animation:waPulse 2.8s ease-in-out infinite;
+    }
+    .float-wa:hover { transform:scale(1.12); box-shadow:0 8px 30px rgba(37,211,102,.65); animation:none; }
+    @keyframes waPulse {
+      0%,100%{ box-shadow:0 4px 20px rgba(37,211,102,.45); }
+      50%{ box-shadow:0 4px 28px rgba(37,211,102,.7), 0 0 0 10px rgba(37,211,102,.07); }
+    }
+
+    /* =============================================
+       CHATBOT
+    ============================================= */
+    .chat-toggle {
+      position:fixed; bottom:2rem; right:2rem; z-index:900;
+      width:54px; height:54px; background:var(--teal); border-radius:50%;
+      border:none; cursor:pointer; display:flex; align-items:center; justify-content:center;
+      box-shadow:0 4px 20px rgba(0,201,177,.5);
+      transition:transform .25s, box-shadow .25s;
+    }
+    .chat-toggle:hover { transform:scale(1.1); box-shadow:0 8px 28px rgba(0,201,177,.7); }
+    .chat-notif {
+      position:absolute; top:-3px; right:-3px;
+      width:16px; height:16px; background:#ff4444; border-radius:50%;
+      font-size:.6rem; font-weight:700; color:#fff;
+      display:flex; align-items:center; justify-content:center;
+      animation:notifBounce 1s ease-in-out infinite;
+    }
+    @keyframes notifBounce { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3)} }
+
+    .chat-panel {
+      position:fixed; bottom:7.2rem; right:2rem; z-index:901;
+      width:340px; background:#131313;
+      border:1px solid rgba(0,201,177,.22); border-radius:14px; overflow:hidden;
+      box-shadow:0 20px 70px rgba(0,0,0,.85), 0 0 40px rgba(0,201,177,.06);
+      transform:scale(.9) translateY(15px); opacity:0; pointer-events:none;
+      transition:all .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    .chat-panel.open { transform:scale(1) translateY(0); opacity:1; pointer-events:all; }
+
+    .chat-head {
+      background:linear-gradient(135deg,#00C9B1 0%,#009e8d 100%);
+      padding:1rem 1.2rem; display:flex; align-items:center; gap:.75rem;
+    }
+    .chat-avatar {
+      width:38px; height:38px; background:rgba(0,0,0,.15); border-radius:50%;
+      display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    }
+    .chat-head-info h4 { font-size:.88rem; font-weight:700; color:var(--bg); font-family:'DM Sans',sans-serif; }
+    .chat-head-info span { font-size:.68rem; color:rgba(0,0,0,.45); }
+    .chat-head-close {
+      margin-left:auto; background:none; border:none;
+      color:rgba(0,0,0,.4); cursor:pointer; transition:color .2s; padding:4px; line-height:1;
+    }
+    .chat-head-close:hover { color:var(--bg); }
+
+    .chat-msgs {
+      padding:1rem; max-height:265px; overflow-y:auto;
+      display:flex; flex-direction:column; gap:.65rem;
+    }
+    .chat-msgs::-webkit-scrollbar { width:3px; }
+    .chat-msgs::-webkit-scrollbar-thumb { background:rgba(0,201,177,.3); }
+
+    .msg-bubble {
+      max-width:86%; padding:.65rem .9rem; border-radius:10px;
+      font-size:.82rem; line-height:1.5;
+      opacity:0; transform:translateY(8px);
+      animation:msgIn .3s ease forwards;
+    }
+    @keyframes msgIn { to{opacity:1;transform:none} }
+    .msg-bot  { background:#212121; color:var(--white); border-bottom-left-radius:2px; align-self:flex-start; }
+    .msg-user { background:var(--teal); color:var(--bg); border-bottom-right-radius:2px; align-self:flex-end; font-weight:600; }
+
+    .chat-opts { padding:0 1rem .75rem; display:flex; flex-direction:column; gap:.42rem; }
+    .chat-opt {
+      background:rgba(0,201,177,.08); border:1px solid rgba(0,201,177,.25);
+      color:var(--teal); padding:.55rem .9rem; border-radius:8px;
+      font-size:.8rem; font-family:'DM Sans',sans-serif; text-align:left; cursor:pointer;
+      transition:all .2s;
+    }
+    .chat-opt:hover { background:var(--teal); color:var(--bg); border-color:var(--teal); }
+
+    .chat-input-row {
+      display:none; gap:.5rem; padding:.75rem 1rem;
+      border-top:1px solid rgba(0,201,177,.1);
+    }
+    .chat-input-row.show { display:flex; }
+    .chat-input {
+      flex:1; background:#1e1e1e; border:1px solid rgba(0,201,177,.22);
+      color:var(--white); padding:.55rem .85rem; border-radius:8px;
+      font-size:.82rem; font-family:'DM Sans',sans-serif; outline:none;
+      transition:border-color .2s;
+    }
+    .chat-input::placeholder { color:rgba(255,255,255,.3); }
+    .chat-input:focus { border-color:var(--teal); }
+    .chat-send {
+      background:var(--teal); border:none; color:var(--bg);
+      width:36px; height:36px; border-radius:8px; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      transition:background .2s; flex-shrink:0;
+    }
+    .chat-send:hover { background:var(--teal-lite); }
+
+    @media(max-width:480px){
+      .chat-panel { width:calc(100vw - 3rem); right:1.5rem; }
+      .float-wa  { bottom:1.5rem; left:1.5rem; }
+      .chat-toggle { bottom:1.5rem; right:1.5rem; }
+    }
+
+    /* =============================================
+       GENERAL RESPONSIVE
+    ============================================= */
+    @media(max-width:768px){
+      #services,#portfolio,#about,#why-us,#book { padding:4.5rem 5%; }
+      .port-head { flex-direction:column; align-items:flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════ NAV ═══════════════════════ -->
+  <nav id="nav">
+    <a href="#" class="logo">e<em>C</em>lassic Studio</a>
+    <ul class="nav-list" id="navList">
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#book">Book</a></li>
+      <li>
+        <a href="https://wa.me/2348072154424?text=Hi%20eClassic%20Studio!%20I%27d%20like%20to%20book%20a%20session." target="_blank" rel="noopener" class="nav-cta">Book Now</a>
+      </li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══════════════════════ HERO ═══════════════════════ -->
+  <section id="hero">
+    <div class="hero-aura"></div>
+    <div class="hero-grid-bg"></div>
+    <div class="hero-accent left"></div>
+    <div class="hero-accent right"></div>
+    <div class="hero-inner">
+      <div class="hero-tag">Abuja, Nigeria &nbsp;·&nbsp; Since 2018</div>
+      <h1 class="hero-h1">
+        <span class="l1">We Shoot</span>
+        <span class="l2">Legends</span>
+      </h1>
+      <p class="hero-sub">Abuja's Premier Photography Studio</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/2348072154424?text=Hi%20eClassic%20Studio!%20I%27d%20like%20to%20book%20a%20photography%20session." target="_blank" rel="noopener" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+          Book a Session
+        </a>
+        <a href="#portfolio" class="btn-ghost">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          View Portfolio
+        </a>
+      </div>
+    </div>
+    <div class="scroll-cue"><span>Scroll</span><div class="scroll-line"></div></div>
+  </section>
+
+  <!-- ═══════════════════════ MARQUEE ═══════════════════════ -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <div class="ticker-item"><span>Portrait Photography</span><div class="ticker-sep"></div></div>
+      <div class="ticker-item"><span>Fashion Shoots</span><div class="ticker-sep"></div></div>
+      <div class="ticker-item"><span>Wedding Photography</span><div class="ticker-sep"></div></div>
+      <div class="ticker-item"><span>Editorial Shoots</span><div class="ticker-sep"></div></div>
+      <div class="ticker-item"><span>Corporate Photography</span><div class="ticker-sep"></div></div>
+      <div class="ticker-item"><span>Abuja Nigeria</span><div class="ticker-sep"></div></div>
+      <div class="ticker-item"><span>Portrait Photography</span><div class="ticker-sep"></div></div>
+      <div class="ticker-item"><span>Fashion Shoots</span><div class="ticker-sep"></div></div>
+      <div class="ticker-item"><span>Wedding Photography</span><div class="ticker-sep"></div></div>
+      <div class="ticker-item"><span>Editorial Shoots</span><div class="ticker-sep"></div></div>
+      <div class="ticker-item"><span>Corporate Photography</span><div class="ticker-sep"></div></div>
+      <div class="ticker-item"><span>Abuja Nigeria</span><div class="ticker-sep"></div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ SERVICES ═══════════════════════ -->
+  <section id="services">
+    <div class="sec-head">
+      <p class="eyebrow center reveal">What We Offer</p>
+      <h2 class="section-title reveal d1">Our Services</h2>
+    </div>
+    <div class="services-grid">
+
+      <!-- Portrait Sessions -->
+      <div class="svc-card reveal d1">
+        <svg class="svc-icon" viewBox="0 0 52 52" fill="none">
+          <circle cx="26" cy="16" r="11" stroke="currentColor" stroke-width="2"></circle>
+          <circle cx="26" cy="16" r="5" fill="currentColor" opacity=".2"></circle>
+          <path d="M4 50c0-12.15 9.85-22 22-22s22 9.85 22 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M18 14c0-4.418 3.582-8 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".5"></path>
+        </svg>
+        <h3>Portrait Sessions</h3>
+        <p>Intimate, commanding portraits that reveal the real you. From professional headshots to creative personal branding sessions — every frame is crafted to leave an impression that lasts.</p>
+        <a href="https://wa.me/2348072154424?text=Hi%20eClassic%20Studio!%20I%27d%20like%20to%20book%20a%20Portrait%20Session.%20Please%20share%20pricing%20and%20availability." target="_blank" rel="noopener" class="btn-svc">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+          Book Now
+        </a>
+      </div>
+
+      <!-- Fashion & Editorial -->
+      <div class="svc-card reveal d2">
+        <svg class="svc-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M20 6 L14 18 H22 L20 28 H32 L30 18 H38 L32 6 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+          <path d="M20 6 C20 6 22 11 26 11 C30 11 32 6 32 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M22 28 L19 46 H33 L30 28" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <line x1="26" y1="28" x2="26" y2="46" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round"></line>
+        </svg>
+        <h3>Fashion &amp; Editorial</h3>
+        <p>High-fashion editorial shoots that merge artistic vision with commercial impact. We build powerful visual narratives for brands, designers, magazines and creatives across Nigeria.</p>
+        <a href="https://wa.me/2348072154424?text=Hi%20eClassic%20Studio!%20I%27d%20like%20to%20book%20a%20Fashion%20%26%20Editorial%20Shoot.%20Please%20share%20pricing%20and%20availability." target="_blank" rel="noopener" class="btn-svc">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+          Book Now
+        </a>
+      </div>
+
+      <!-- Weddings & Events -->
+      <div class="svc-card reveal d3">
+        <svg class="svc-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M26 46 L7 29C3 25 3 18 7 14 C11 10 17.5 10 21.5 14 L26 19 L30.5 14 C34.5 10 41 10 45 14 C49 18 49 25 45 29 Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path fill="currentColor" opacity=".15" d="M26 46 L7 29C3 25 3 18 7 14 C11 10 17.5 10 21.5 14 L26 19 L30.5 14 C34.5 10 41 10 45 14 C49 18 49 25 45 29 Z"></path>
+          <circle cx="26" cy="7" r="2.5" fill="currentColor"></circle>
+          <circle cx="19" cy="5" r="1.8" fill="currentColor" opacity=".45"></circle>
+          <circle cx="33" cy="5" r="1.8" fill="currentColor" opacity=".45"></circle>
+        </svg>
+        <h3>Weddings &amp; Events</h3>
+        <p>Your love story deserves the finest artistry. We document every emotion, fleeting glance, and cherished detail with timeless precision — memories that outlast generations.</p>
+        <a href="https://wa.me/2348072154424?text=Hi%20eClassic%20Studio!%20I%27d%20like%20to%20book%20Wedding%20%26%20Event%20Photography.%20Please%20share%20packages%20and%20pricing." target="_blank" rel="noopener" class="btn-svc">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+          Book Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ PORTFOLIO / GALLERY ═══════════════════════ -->
+  <section id="portfolio">
+    <div class="port-head">
+      <div>
+        <p class="eyebrow reveal">Our Work</p>
+        <h2 class="section-title reveal d1">Portfolio</h2>
+      </div>
+      <a href="https://wa.me/2348072154424?text=Hi%20eClassic%20Studio!%20I%27d%20like%20to%20book%20a%20shoot." target="_blank" rel="noopener" class="btn-primary reveal d2">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+        Book Your Shoot
+      </a>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item reveal" onclick="openLb(0)">
+        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=900&amp;q=80" alt="Fashion Portrait" loading="lazy">
+        <div class="g-overlay"><div class="g-view"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></div></div>
+      </div>
+      <div class="g-item reveal d1" onclick="openLb(1)">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&amp;q=80" alt="Portrait" loading="lazy">
+        <div class="g-overlay"><div class="g-view"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></div></div>
+      </div>
+      <div class="g-item reveal d2" onclick="openLb(2)">
+        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&amp;q=80" alt="Fashion" loading="lazy">
+        <div class="g-overlay"><div class="g-view"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></div></div>
+      </div>
+      <div class="g-item reveal d3" onclick="openLb(3)">
+        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&amp;q=80" alt="Portrait" loading="lazy">
+        <div class="g-overlay"><div class="g-view"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></div></div>
+      </div>
+      <div class="g-item reveal d1" onclick="openLb(4)">
+        <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?w=600&amp;q=80" alt="Editorial" loading="lazy">
+        <div class="g-overlay"><div class="g-view"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></div></div>
+      </div>
+      <div class="g-item reveal d2" onclick="openLb(5)">
+        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=900&amp;q=80" alt="Fashion Editorial" loading="lazy">
+        <div class="g-overlay"><div class="g-view"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></div></div>
+      </div>
+      <div class="g-item reveal d1" onclick="openLb(6)">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&amp;q=80" alt="Fashion" loading="lazy">
+        <div class="g-overlay"><div class="g-view"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></div></div>
+      </div>
+      <div class="g-item reveal d2" onclick="openLb(7)">
+        <img src="https://images.unsplash.com/photo-1502767089517-5827d31c30fa?w=900&amp;q=80" alt="Portrait" loading="lazy">
+        <div class="g-overlay"><div class="g-view"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ LIGHTBOX ═══════════════════════ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lb-close" onclick="closeLb()" aria-label="Close">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <button class="lb-arrow lb-prev" onclick="shiftLb(-1)" aria-label="Previous">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <img id="lbImg" src="" alt="Gallery preview">
+    <button class="lb-arrow lb-next" onclick="shiftLb(1)" aria-label="Next">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+  </div>
+
+  <!-- ═══════════════════════ ABOUT ═══════════════════════ -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal-l">
+        <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=700&amp;q=80" alt="eClassic Studio — Behind the lens in Abuja">
+        <div class="about-badge">
+          <strong>7+</strong>
+          <span>Years of Excellence</span>
+        </div>
+      </div>
+      <div class="about-text reveal-r">
+        <p class="eyebrow">Our Story</p>
+        <h2 class="about-statement">We don't just take photos. We create <span class="hl">moments</span> that last forever.</h2>
+        <p class="about-body">eClassic Studio is Abuja's most celebrated luxury photography studio — where every frame tells a story and every click is a deliberate act of artistry. Founded on the conviction that photography should move people, we blend technical mastery with bold creative vision to produce images that define careers, celebrate love, and immortalise beauty.</p>
+        <p class="about-body">From Maitama to the Central Business District, our lens has captured the very soul of Abuja — its people, its power, and its unmistakable elegance. Whether you're a brand building identity, a couple beginning a new chapter, or an individual stepping fully into your narrative, we deliver nothing short of extraordinary.</p>
+        <div class="about-stats">
+          <div class="stat"><strong>500+</strong><span>Clients Served</span></div>
+          <div class="stat"><strong>1,200+</strong><span>Sessions Shot</span></div>
+          <div class="stat"><strong>98%</strong><span>Satisfaction Rate</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ WHY US ═══════════════════════ -->
+  <section id="why-us">
+    <div class="sec-head">
+      <p class="eyebrow center reveal">The Difference</p>
+      <h2 class="section-title reveal d1">Why eClassic Studio</h2>
+    </div>
+    <div class="why-grid">
+
+      <div class="why-card reveal d1">
+        <div class="why-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+            <circle cx="12" cy="13" r="1.5" fill="currentColor" opacity=".4"></circle>
+          </svg>
+        </div>
+        <h3>Premium Equipment</h3>
+        <p>Sony &amp; Canon professional bodies, cinema-grade prime lenses, and full studio lighting rigs — every image is technically flawless from the very first frame.</p>
+      </div>
+
+      <div class="why-card reveal d2">
+        <div class="why-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"></path>
+          </svg>
+        </div>
+        <h3>Expert Photographers</h3>
+        <p>Our seasoned creatives bring years of editorial, commercial, and fine art photography experience — combining passion, precision, and an unwavering eye for detail.</p>
+      </div>
+
+      <div class="why-card reveal d3">
+        <div class="why-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <h3>Fast Delivery</h3>
+        <p>Receive fully edited, gallery-quality images within 5–7 business days. Rush delivery is available for time-sensitive commercial and editorial projects.</p>
+      </div>
+
+      <div class="why-card reveal d4">
+        <div class="why-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </div>
+        <h3>Stunning Results</h3>
+        <p>Every image is masterfully retouched, colour-graded to cinematic perfection, and delivered in high-resolution formats ready for print, digital, and display.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ BOOK ═══════════════════════ -->
+  <section id="book">
+    <p class="eyebrow center reveal">Get Started</p>
+    <h2 class="section-title reveal d1">Book Your Session</h2>
+    <p class="book-desc reveal d2">Ready to create something legendary? Choose your package and connect with our team directly on WhatsApp — no forms, just real conversations.</p>
+    <div class="book-cards">
+
+      <a href="https://wa.me/2348072154424?text=Hi%20eClassic%20Studio!%20I%27d%20like%20to%20book%20a%20Portrait%20Session.%20Please%20share%20your%20packages%2C%20pricing%20and%20available%20dates." target="_blank" rel="noopener" class="book-card reveal d1">
+        <svg class="book-card-icon" viewBox="0 0 52 52" fill="none">
+          <circle cx="26" cy="16" r="11" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M4 50c0-12.15 9.85-22 22-22s22 9.85 22 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <h3>Portrait Session</h3>
+        <p>Personal &amp; Professional</p>
+        <div class="book-inner-btn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+          Book on WhatsApp
+        </div>
+      </a>
+
+      <a href="https://wa.me/2348072154424?text=Hi%20eClassic%20Studio!%20I%27d%20like%20to%20book%20a%20Fashion%20Shoot.%20Please%20share%20your%20packages%2C%20pricing%20and%20available%20dates." target="_blank" rel="noopener" class="book-card reveal d2">
+        <svg class="book-card-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M20 6 L14 18 H22 L20 28 H32 L30 18 H38 L32 6 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+          <path d="M22 28 L19 46 H33 L30 28" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <h3>Fashion Shoot</h3>
+        <p>Editorial &amp; Commercial</p>
+        <div class="book-inner-btn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+          Book on WhatsApp
+        </div>
+      </a>
+
+      <a href="https://wa.me/2348072154424?text=Hi%20eClassic%20Studio!%20I%27d%20like%20to%20book%20a%20Wedding%20Photography%20Package.%20Please%20share%20packages%2C%20pricing%20and%20available%20dates." target="_blank" rel="noopener" class="book-card reveal d3">
+        <svg class="book-card-icon" viewBox="0 0 52 52" fill="none">
+          <path d="M26 46 L7 29C3 25 3 18 7 14 C11 10 17.5 10 21.5 14 L26 19 L30.5 14 C34.5 10 41 10 45 14 C49 18 49 25 45 29 Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <h3>Wedding Package</h3>
+        <p>Full Day Coverage</p>
+        <div class="book-inner-btn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+          Book on WhatsApp
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <a href="#" class="logo footer-logo">e<em>C</em>lassic Studio</a>
+        <p class="footer-desc">Abuja's premier luxury photography studio. We transform visions into timeless visual art. Every session. Every frame. Every legend.</p>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Navigate</h4>
+        <ul class="footer-links">
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#why-us">Why Us</a></li>
+          <li><a href="#book">Book</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Contact</h4>
+        <ul class="footer-links">
+          <li><a href="https://wa.me/2348072154424" target="_blank" rel="noopener">+234 807 215 4424</a></li>
+          <li><a href="https://wa.me/2348072154424" target="_blank" rel="noopener">WhatsApp Us</a></li>
+          <li><a href="#">Abuja, Nigeria</a></li>
+          <li><a href="#">Maitama District</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© <span id="yr"></span> <em>eClassic Studio</em>. All rights reserved. Abuja, Nigeria.</p>
+      <p class="footer-copy">Crafted for <em>visual legends</em></p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════ FLOATING WHATSAPP ═══════════════════════ -->
+  <a href="https://wa.me/2348072154424?text=Hi%20eClassic%20Studio!%20I%27d%20like%20to%20enquire%20about%20a%20photography%20session." target="_blank" rel="noopener" class="float-wa" aria-label="Chat on WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+  </a>
+
+  <!-- ═══════════════════════ CHATBOT TOGGLE ═══════════════════════ -->
+  <button class="chat-toggle" id="chatToggle" onclick="toggleChat()" aria-label="Chat with us" style="position:fixed;">
+    <span class="chat-notif" id="chatNotif">1</span>
+    <svg id="iconOpen" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path>
+    </svg>
+    <svg id="iconClose" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none;">
+      <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+  </button>
+
+  <!-- ═══════════════════════ CHATBOT PANEL ═══════════════════════ -->
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-head">
+      <div class="chat-avatar">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="1"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+      </div>
+      <div class="chat-head-info">
+        <h4>eClassic Studio</h4>
+        <span>Typically replies instantly</span>
+      </div>
+      <button class="chat-head-close" onclick="toggleChat()" aria-label="Close chat">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs"></div>
+    <div class="chat-opts" id="chatOpts"></div>
+    <div class="chat-input-row" id="chatInputRow">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Type your name..." autocomplete="off">
+      <button class="chat-send" onclick="submitName()" aria-label="Send">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+  /* =============================================
+     NAV
+  ============================================= */
+  const nav      = document.getElementById('nav');
+  const hbg      = document.getElementById('hamburger');
+  const navList  = document.getElementById('navList');
+
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  hbg.addEventListener('click', () => {
+    hbg.classList.toggle('open');
+    navList.classList.toggle('open');
+  });
+
+  navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    hbg.classList.remove('open');
+    navList.classList.remove('open');
+  }));
+
+  /* =============================================
+     SCROLL REVEAL
+  ============================================= */
+  const ro = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el => ro.observe(el));
+
+  /* =============================================
+     LIGHTBOX
+  ============================================= */
+  const lbSrcs = [
+    'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=1400&q=85',
+    'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=1200&q=85',
+    'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200&q=85',
+    'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=1200&q=85',
+    'https://images.unsplash.com/photo-1488161628813-04466f872be2?w=1200&q=85',
+    'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1400&q=85',
+    'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1400&q=85',
+    'https://images.unsplash.com/photo-1502767089517-5827d31c30fa?w=1200&q=85'
+  ];
+
+  let lbIdx = 0;
+  const lbEl  = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  lbImg.style.transition = 'opacity .18s';
+
+  function openLb(i) {
+    lbIdx = i;
+    lbImg.src = lbSrcs[i];
+    lbEl.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb() {
+    lbEl.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function shiftLb(d) {
+    lbIdx = (lbIdx + d + lbSrcs.length) % lbSrcs.length;
+    lbImg.style.opacity = '0';
+    setTimeout(() => { lbImg.src = lbSrcs[lbIdx]; lbImg.style.opacity = '1'; }, 170);
+  }
+  lbEl.addEventListener('click', e => { if (e.target === lbEl) closeLb(); });
+  document.addEventListener('keydown', e => {
+    if (!lbEl.classList.contains('active')) return;
+    if (e.key === 'Escape')     closeLb();
+    if (e.key === 'ArrowLeft')  shiftLb(-1);
+    if (e.key === 'ArrowRight') shiftLb(1);
+  });
+
+  /* =============================================
+     FOOTER YEAR
+  ============================================= */
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* =============================================
+     CHATBOT
+  ============================================= */
+  let chatOpen   = false;
+  let chatStep   = 0;          // 0=idle, 1=awaiting type, 2=awaiting name, 3=done
+  let chosenShoot = '';
+
+  const shootChoices = [
+    { label: 'Portrait Session',       value: 'Portrait Session' },
+    { label: 'Fashion Shoot',          value: 'Fashion Shoot' },
+    { label: 'Wedding Package',        value: 'Wedding Package' },
+    { label: 'Corporate Photography',  value: 'Corporate Photography' }
+  ];
+
+  const followUp = {
+    'Portrait Session':      'Portraits are our speciality — you will look incredible.',
+    'Fashion Shoot':         'Fashion shoots are where we truly shine.',
+    'Wedding Package':       'Congratulations! We would love to capture your special day.',
+    'Corporate Photography': 'Professional imagery that elevates your brand perfectly.'
+  };
+
+  function toggleChat() {
+    chatOpen = !chatOpen;
+    document.getElementById('chatPanel').classList.toggle('open', chatOpen);
+    document.getElementById('iconOpen').style.display  = chatOpen ? 'none'  : 'block';
+    document.getElementById('iconClose').style.display = chatOpen ? 'block' : 'none';
+    if (chatOpen) {
+      document.getElementById('chatNotif').style.display = 'none';
+      if (chatStep === 0) startChat();
+    }
+  }
+
+  function addMsg(text, type) {
+    const wrap = document.getElementById('chatMsgs');
+    const b    = document.createElement('div');
+    b.className = 'msg-bubble msg-' + type;
+    b.textContent = text;
+    wrap.appendChild(b);
+    setTimeout(() => wrap.scrollTop = wrap.scrollHeight, 60);
+  }
+
+  function clearOpts() { document.getElementById('chatOpts').innerHTML = ''; }
+
+  function renderOpts(list) {
+    const c = document.getElementById('chatOpts');
+    c.innerHTML = '';
+    list.forEach(item => {
+      const btn = document.createElement('button');
+      btn.className   = 'chat-opt';
+      btn.textContent = item.label;
+      btn.addEventListener('click', () => pickShoot(item));
+      c.appendChild(btn);
+    });
+  }
+
+  function startChat() {
+    chatStep = 1;
+    document.getElementById('chatMsgs').innerHTML = '';
+    clearOpts();
+    document.getElementById('chatInputRow').classList.remove('show');
+    setTimeout(() => addMsg('Hey! Welcome to eClassic Studio.', 'bot'), 350);
+    setTimeout(() => addMsg('What type of shoot are you interested in?', 'bot'), 950);
+    setTimeout(() => renderOpts(shootChoices), 1200);
+  }
+
+  function pickShoot(item) {
+    chosenShoot = item.value;
+    addMsg(item.label, 'user');
+    clearOpts();
+    chatStep = 2;
+    const line = followUp[item.value] || 'That is a great choice!';
+    setTimeout(() => addMsg(line + ' May I have your name so I can connect you with our team?', 'bot'), 600);
+    setTimeout(() => {
+      document.getElementById('chatInputRow').classList.add('show');
+      document.getElementById('chatInput').focus();
+    }, 800);
+  }
+
+  function submitName() {
+    const inp  = document.getElementById('chatInput');
+    const name = inp.value.trim();
+    if (!name) { inp.style.borderColor = '#ff4444'; setTimeout(() => inp.style.borderColor = '', 600); return; }
+    inp.value = '';
+    document.getElementById('chatInputRow').classList.remove('show');
+    addMsg(name, 'user');
+    chatStep = 3;
+
+    setTimeout(() => addMsg('Perfect, ' + name + '! Opening WhatsApp to connect you with our team now…', 'bot'), 500);
+
+    const msg = encodeURIComponent(
+      'Hi eClassic Studio! My name is ' + name +
+      ' and I\'d like to book a ' + chosenShoot +
+      '. Please share your packages, pricing and available dates. Thank you!'
+    );
+    setTimeout(() => window.open('https://wa.me/2348072154424?text=' + msg, '_blank'), 1300);
+
+    setTimeout(() => {
+      addMsg('WhatsApp opened! Our team will be with you shortly. We cannot wait to create something legendary with you!', 'bot');
+      setTimeout(() => {
+        const c   = document.getElementById('chatOpts');
+        const btn = document.createElement('button');
+        btn.className   = 'chat-opt';
+        btn.textContent = 'Start a new enquiry';
+        btn.addEventListener('click', () => { chatStep = 0; chosenShoot = ''; startChat(); });
+        c.appendChild(btn);
+      }, 700);
+    }, 2200);
+  }
+
+  document.getElementById('chatInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') submitName();
+  });
+
+  // Auto-open after 8 seconds
+  setTimeout(() => { if (!chatOpen) toggleChat(); }, 8000);
+  </script>
+
+
+
+</body></html>
